@@ -20,6 +20,17 @@ spec:
       containers:
       - name: todoapp
         image: ikulyk404/todoapp:3.0.0
+        env:
+          - name: PYTHONUNBUFFERED
+            valueFrom:
+              configMapKeyRef:
+                name: example-config
+                key: PYTHONUNBUFFERED
+          - name: SECRET_KEY
+            valueFrom:
+              secretKeyRef:
+                name: app-secrets
+                key: SECRET_KEY
         resources:
           requests:
             memory: "256Mi"
@@ -27,9 +38,6 @@ spec:
           limits:
             memory: "256Mi"
             cpu: "150m"
-        env:
-        - name: PYTHONUNBUFFERED
-          value: "1"
         ports:
         - containerPort: 8080
         livenessProbe:
