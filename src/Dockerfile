@@ -18,7 +18,9 @@ COPY --from=builder /app .
 RUN pip install --upgrade pip && \
     pip install -r requirements.txt
 
-RUN python manage.py migrate
+# Migrations need Django settings during the build. This temporary key is not
+# persisted as a runtime environment variable; Kubernetes supplies the real key.
+RUN SECRET_KEY=build-only-migration-key python manage.py migrate
 
 # Run database migrations and start the Django application
 ENTRYPOINT ["python", "manage.py", "runserver", "0.0.0.0:8080"]
