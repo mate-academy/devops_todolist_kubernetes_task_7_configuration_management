@@ -10,7 +10,9 @@ This is a to-do list web application with the basic features of most web apps, i
 Try it out by installing the requirements (the following commands work only with Python 3.8 and higher, due to Django 4):
 
 ```
+cd src
 pip install -r requirements.txt
+export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(50))')"
 ```
 
 Create a database schema:
@@ -28,6 +30,8 @@ python manage.py runserver
 You can now browse the [API](http://localhost:8000/api/) or start on the [landing page](http://localhost:8000/).
 
 ## Task
+
+See [INSTRUCTION.md](INSTRUCTION.md) for Kubernetes deployment and validation commands.
 
 Create a Kubernetes manifest for a pod that will contain a ToDo app container:
 
