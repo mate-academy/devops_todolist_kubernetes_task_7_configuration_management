@@ -18,7 +18,8 @@ COPY --from=builder /app .
 RUN pip install --upgrade pip && \
     pip install -r requirements.txt
 
-RUN python manage.py migrate
+# settings.py requires SECRET_KEY; this value is used only during the build
+RUN SECRET_KEY=build-only python manage.py migrate
 
 # Run database migrations and start the Django application
 ENTRYPOINT ["python", "manage.py", "runserver", "0.0.0.0:8080"]
